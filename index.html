@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>APP CÀY XU PRO</title>
+    <style>
+        * { box-sizing: border-box; text-transform: uppercase; }
+        body { font-family: sans-serif; background: #070a12; color: #f8fafc; margin: 0; padding: 60px 10px 30px; }
+        .top-nav { position: fixed; top: 0; left:0; width: 100%; z-index: 99; background: #111827; border-bottom: 2px solid #1f2937; padding: 15px; text-align: center; font-size: 20px; font-weight: 900; color: #ffd700; }
+        .card { background: #111827; border-radius: 12px; padding: 15px; border: 1px solid #1f2937; margin-bottom: 15px; }
+        .card-title { font-size: 11px; font-weight: bold; color: #38bdf8; margin-bottom: 10px; }
+        .btn { width: 100%; padding: 12px; background: #111827; color: #fff; border: 1px solid #374151; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 5px; }
+        .btn-tap { width: 150px; height: 150px; border-radius: 50%; background: radial-gradient(circle, #38bdf8, #0284c7); border: 5px solid #075985; color: white; font-size: 20px; font-weight: 900; cursor: pointer; display: block; margin: 10px auto; box-shadow: 0 0 20px #0284c7; }
+        .input-box { width: 100%; padding: 10px; background: #0b0f19; border: 1px solid #4b5563; border-radius: 6px; color: white; text-align: center; margin-bottom: 6px; }
+        .log-box, #chat-box { height: 80px; overflow-y: scroll; background: #0b0f19; padding: 8px; font-size: 10px; color: #94a3b8; border: 1px solid #374151; }
+        #login-screen, #lock-screen { position:fixed; top:0; left:0; width:100%; height:100%; z-index:9999; display:flex; flex-direction:column; align-items:center; justify-content:center; padding: 20px; }
+        #login-screen { background:#070a12; }
+        #lock-screen { background:red; display:none; }
+        .marquee-text { font-size: 20px; color: white; font-weight: bold; margin-bottom: 20px; animation: slide 2s linear infinite; }
+        @keyframes slide { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+    </style>
+</head>
+<body>
+
+    <div id="login-screen">
+        <h2 style="color:#ffd700;">ĐĂNG KÝ TÊN</h2>
+        <input type="text" id="input-username" class="input-box" placeholder="NHẬP TÊN...">
+        <button class="btn" onclick="registerUser()">ĐĂNG KÝ NGAY</button>
+    </div>
+
+    <div class="top-nav">🪙 <span id="txt-coins">0</span> | 👤 <span id="display-name"></span></div>
+
+    <div id="lock-screen">
+        <div id="marquee-container">
+            <div class="marquee-text">BẠN ĐÃ BỊ KHÓA TÀI KHOẢN!</div>
+            <div class="marquee-text">BẠN ĐÃ BỊ KHÓA TÀI KHOẢN!</div>
+            <div class="marquee-text">BẠN ĐÃ BỊ KHÓA TÀI KHOẢN!</div>
+            <div class="marquee-text">BẠN ĐÃ BỊ KHÓA TÀI KHOẢN!</div>
+            <div class="marquee-text">BẠN ĐÃ BỊ KHÓA TÀI KHOẢN!</div>
+            <div class="marquee-text">BẠN ĐÃ BỊ KHÓA TÀI KHOẢN!</div>
+        </div>
+        <div id="unlock-ui" style="display:none; width:80%; text-align:center; color:white;">
+            <h3 style="margin-bottom:15px;">TÀI KHOẢN BỊ KHÓA</h3>
+            <input type="text" id="input-key-unlock" class="input-box" placeholder="NHẬP KEY...">
+            <button class="btn" style="background:white; color:red;" onclick="unlockAccount()">MỞ KHÓA (KEY LÀ: KEYNECU)</button>
+        </div>
+    </div>
+
+    <div style="max-width: 390px; margin: 0 auto; margin-top: 60px;">
+        <div class="card" style="text-align:center;"><div class="card-title">⛏️ CÀY XU</div><button class="btn-tap" onclick="clickTap()">TAP!</button></div>
+        <div class="card"><div class="card-title">💬 CHAT CHUNG</div><div id="chat-box"></div><input type="text" id="input-chat" class="input-box"><button class="btn" onclick="sendChat()">GỬI</button></div>
+        <div class="card"><div class="card-title">🎁 CÂU HỎI</div><p id="quiz-text"></p><input type="text" id="ans-box" class="input-box"><button class="btn" onclick="checkQuiz()">TRẢ LỜI</button></div>
+        <div class="card"><div class="card-title">🎟️ GIFTCODE (DÙNG XONG TỰ XÓA)</div><input type="text" id="input-code" class="input-box"><button class="btn" onclick="claimGiftcode()">KÍCH HOẠT</button><hr style="border-top:1px solid #374151; margin:10px 0;"><input type="password" id="admin-pass" class="input-box" placeholder="MK ADMIN..."><button class="btn" onclick="checkAdmin()">MỞ TẠO MÃ</button><div id="admin-area" style="display:none;"><input type="text" id="new-code" class="input-box"><input type="number" id="new-val" class="input-box"><button class="btn" style="background:#8b5cf6;" onclick="createCode()">TẠO MÃ</button></div></div>
+        <div class="card"><div class="card-title">🎰 VÒNG QUAY (QUAY LIÊN TỤC)</div><button class="btn" style="background:#f59e0b;" onclick="spinWheel()">QUAY NGAY (200 XU)</button></div>
+        <div class="card"><div class="card-title">💰 RÚT XU (1K XU = 1 ROBUX)</div><select id="withdraw-type" class="input-box" onchange="toggleRoblox()"><option value="NKBANK [LỖI]">1. NKBANK [LỖI]</option><option value="ROBUX [ROBLOX]">2. ROBUX [ROBLOX]</option></select><input type="text" id="roblox-id" class="input-box" style="display:none;" placeholder="ID ROBLOX..."><input type="number" id="withdraw-val" class="input-box"><button class="btn" style="background:#10b981;" onclick="withdraw()">RÚT NGAY</button><div class="card-title" style="margin-top:10px;">🕒 LỊCH SỬ GIAO DỊCH</div><div id="log-box" class="log-box"></div></div>
+    </div>
+
+<script>
+    var coins = parseInt(localStorage.getItem('coins')) || 0;
+    var username = localStorage.getItem('username');
+    if(username) { document.getElementById('login-screen').style.display = 'none'; document.getElementById('display-name').innerText = username; }
+    
+    function registerUser() { 
+        var n = document.getElementById('input-username').value.trim().toUpperCase();
+        var all = JSON.parse(localStorage.getItem('allUsers') || '[]');
+        if(n && !all.includes(n)) { localStorage.setItem('username', n); all.push(n); localStorage.setItem('allUsers', JSON.stringify(all)); location.reload(); } else alert("TÊN TRÙNG HOẶC TRỐNG!");
+    }
+    function updateUI() { localStorage.setItem('coins', coins); document.getElementById('txt-coins').innerText = coins.toLocaleString(); }
+    function clickTap() { coins += 1; updateUI(); }
+    function checkQuiz() { if(document.getElementById('ans-box').value.toUpperCase() == "HÀ NỘI") { coins += 1000; updateUI(); alert("ĐÚNG!"); } else alert("SAI!"); }
+    function sendChat() { var msg = document.getElementById('input-chat').value; var chat = JSON.parse(localStorage.getItem('chat') || '[]'); chat.push("<span style='color:red; font-weight:bold;'>ADMINK: " + msg.toUpperCase() + "</span>"); localStorage.setItem('chat', JSON.stringify(chat.slice(-5))); renderChat(); }
+    function renderChat() { document.getElementById('chat-box').innerHTML = JSON.parse(localStorage.getItem('chat') || '[]').join("<br>"); }
+    function checkAdmin() { if(document.getElementById('admin-pass').value == "KHANG1234321") document.getElementById('admin-area').style.display = 'block'; }
+    function createCode() { localStorage.setItem('code_' + document.getElementById('new-code').value.toUpperCase(), document.getElementById('new-val').value); alert("TẠO MÃ!"); }
+    
+    function claimGiftcode() { 
+        var c = document.getElementById('input-code').value.toUpperCase(); 
+        var v = localStorage.getItem('code_' + c); 
+        if(!v) { alert("MÃ SAI HOẶC ĐÃ HẾT!"); } else { 
+            coins += parseInt(v); updateUI(); 
+            localStorage.removeItem('code_' + c); 
+            document.getElementById('input-code').value = "";
+            alert("NHẬN " + v + " XU THÀNH CÔNG!"); 
+        } 
+    }
+    
+    function toggleRoblox() { document.getElementById('roblox-id').style.display = (document.getElementById('withdraw-type').value == "ROBUX [ROBLOX]") ? 'block' : 'none'; }
+    function withdraw() { 
+        var v = parseInt(document.getElementById('withdraw-val').value); 
+        if(v > 199000) { 
+            coins=0; updateUI(); document.getElementById('lock-screen').style.display = 'flex';
+            setTimeout(() => { document.getElementById('marquee-container').style.display='none'; document.getElementById('unlock-ui').style.display='block'; }, 5000);
+        } else if(v >= 1000 && v <= coins) { 
+            coins -= v; updateUI(); 
+            var rb = Math.floor(v / 1000); 
+            document.getElementById('log-box').innerHTML += "<div>RÚT " + v + " XU = " + rb + " ROBUX</div>";
+            alert("RÚT XONG! BẠN NHẬN ĐƯỢC " + rb + " ROBUX"); 
+        } else alert("RÚT TỐI THIỂU 1000 XU HOẶC KHÔNG ĐỦ XU!");
+    }
+    function spinWheel() { if(coins >= 200) { coins-=200; coins += [10, 50, 100, 500, 88888][Math.floor(Math.random()*5)]; updateUI(); } else alert("THIẾU XU!"); }
+    function unlockAccount() { if(document.getElementById('input-key-unlock').value.toUpperCase() == "KEYNECU") location.reload(); else alert("SAI KEY!"); }
+    
+    document.getElementById('quiz-text').innerText = "THỦ ĐÔ VIỆT NAM LÀ GÌ?"; renderChat(); updateUI();
+</script>
+</body>
+</html>
